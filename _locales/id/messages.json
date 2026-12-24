@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Filter Cahaya Biru - Warna Layar Hangat"
+  },
+  "extDescription": {
+    "message": "Kurangi cahaya biru dengan warna layar hangat yang lebih nyaman di mata saat malam. Atur intensitas atau jadwalnya."
+  },
+  "title": {
+    "message": "Filter Cahaya Biru"
+  },
+  "enable": {
+    "message": "Aktifkan filter"
+  },
+  "intensity": {
+    "message": "Intensitas:"
+  },
+  "schedule": {
+    "message": "Jadwal"
+  },
+  "start": {
+    "message": "Mulai:"
+  },
+  "end": {
+    "message": "Selesai:"
+  },
+  "setupTitle": {
+    "message": "Penyiapan awal"
+  },
+  "setupText": {
+    "message": "Muat ulang tab yang terbuka untuk mengaktifkan filter di sana."
+  }
+}

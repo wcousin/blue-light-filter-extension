@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Filtro de luz azul - Tono cálido y descanso visual"
+  },
+  "extDescription": {
+    "message": "Reduce la luz azul con un tono cálido, más agradable para la vista de noche. Ajusta la intensidad o programa un horario."
+  },
+  "title": {
+    "message": "Filtro de luz azul"
+  },
+  "enable": {
+    "message": "Activar filtro"
+  },
+  "intensity": {
+    "message": "Intensidad:"
+  },
+  "schedule": {
+    "message": "Horario"
+  },
+  "start": {
+    "message": "Inicio:"
+  },
+  "end": {
+    "message": "Fin:"
+  },
+  "setupTitle": {
+    "message": "Primer uso"
+  },
+  "setupText": {
+    "message": "Actualiza las pestañas abiertas para activar el filtro en ellas."
+  }
+}

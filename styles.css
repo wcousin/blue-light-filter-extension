@@ -200,7 +200,7 @@ main {
 .time-label {
   font-size: 12px;
   font-weight: 500;
-  color: #fff;
+  color: #555;
 }
 
 .time-input {
@@ -221,53 +221,12 @@ main {
 
 /* Time input clock icon styling */
 .time-input::-webkit-calendar-picker-indicator {
-  filter: invert(1);
   cursor: pointer;
 }
 
 .time-input::-webkit-inner-spin-button {
   -webkit-appearance: none;
   margin: 0;
-}
-
-/* Footer and review button */
-footer {
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid #e0e0e0;
-}
-
-.review-button {
-  width: 100%;
-  padding: 8px 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.review-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
-  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
-}
-
-.review-button:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(102, 126, 234, 0.2);
-}
-
-.review-button:focus {
-  outline: 2px solid #667eea;
-  outline-offset: 2px;
 }
 
 /* Responsive adjustments */
@@ -298,7 +257,8 @@ footer {
   }
   
   .control-label,
-  .switch-label {
+  .switch-label,
+  .time-label {
     color: #bdc3c7;
   }
   
@@ -319,18 +279,5 @@ footer {
   
   .slider {
     background: #4a5f7a;
-  }
-  
-  footer {
-    border-top-color: #4a5f7a;
-  }
-  
-  .review-button {
-    background: linear-gradient(135deg, #3498db 0%, #9b59b6 100%);
-  }
-  
-  .review-button:hover {
-    background: linear-gradient(135deg, #2980b9 0%, #8e44ad 100%);
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
   }
 }

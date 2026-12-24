@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Filtr światła niebieskiego - Ciepły odcień ekranu"
+  },
+  "extDescription": {
+    "message": "Ogranicz niebieskie światło dzięki ciepłemu odcieniowi, przyjemniejszemu dla oczu wieczorem. Ustaw siłę lub harmonogram."
+  },
+  "title": {
+    "message": "Filtr światła niebieskiego"
+  },
+  "enable": {
+    "message": "Włącz filtr"
+  },
+  "intensity": {
+    "message": "Intensywność:"
+  },
+  "schedule": {
+    "message": "Harmonogram"
+  },
+  "start": {
+    "message": "Początek:"
+  },
+  "end": {
+    "message": "Koniec:"
+  },
+  "setupTitle": {
+    "message": "Pierwsze użycie"
+  },
+  "setupText": {
+    "message": "Odśwież otwarte karty, aby włączyć na nich filtr."
+  }
+}

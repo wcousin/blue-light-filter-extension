@@ -1,0 +1,17 @@
+Les pages blanches peuvent être agressives le soir. Filtre lumière bleue ajoute une teinte ambrée aux sites que vous consultez, pour lire, étudier ou travailler tard plus confortablement. Activez-le vous-même ou laissez-le s'allumer chaque soir.
+
+FONCTIONS
+• Intensité réglable de 0 à 100 %, avec effet immédiat
+• Horaire quotidien avec début et fin, y compris la nuit
+• S'active et se désactive à l'heure sans recharger la page
+• Fenêtre simple qui suit votre thème clair ou sombre
+• Gratuit, sans compte et sans publicité
+
+POUR COMMENCER
+1. Installez l'extension, puis actualisez les onglets déjà ouverts.
+2. Cliquez sur l'icône de la barre d'outils et activez le filtre.
+3. Choisissez l'intensité et, si vous le souhaitez, un horaire.
+
+À SAVOIR : La teinte ne couvre que les pages web. Elle ne couvre pas les pages du navigateur, le Chrome Web Store, les autres applications ni les vidéos en plein écran.
+
+CONFIDENTIALITÉ : Aucun suivi ni collecte de données. Vos réglages sont enregistrés dans le stockage synchronisé du navigateur.

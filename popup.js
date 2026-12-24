@@ -1,10 +1,5 @@
-// Cross-browser compatibility
-const browserAPI = (function() {
-  if (typeof browser !== 'undefined') {
-    return browser; // Firefox
-  }
-  return chrome; // Chrome, Edge
-})();
+// The chrome.* namespace with callbacks works in Chrome, Edge, Firefox and Safari
+const browserAPI = chrome;
 
 function debounce(func, wait) {
   let timeout;
@@ -50,6 +45,12 @@ function safeStorageSet(data, callback) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Translate the popup. The English text in popup.html is the fallback.
+  document.documentElement.lang = browserAPI.i18n.getUILanguage();
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    element.textContent = browserAPI.i18n.getMessage(element.dataset.i18n) || element.textContent;
+  });
+
   const toggle = document.getElementById('toggle');
   const brightnessSlider = document.getElementById('brightness');
   const brightnessValue = document.getElementById('brightness-value');
@@ -72,10 +73,12 @@ document.addEventListener('DOMContentLoaded', () => {
       color: #0c5460;
       line-height: 1.4;
     `;
-    notice.innerHTML = `
-      <div style="font-weight: 600; margin-bottom: 6px;">📝 First Time Setup</div>
-      <div>Please refresh any open tabs to activate the blue light filter on existing pages.</div>
-    `;
+    const heading = document.createElement('div');
+    heading.style.cssText = 'font-weight: 600; margin-bottom: 6px;';
+    heading.textContent = '📝 ' + browserAPI.i18n.getMessage('setupTitle');
+    const text = document.createElement('div');
+    text.textContent = browserAPI.i18n.getMessage('setupText');
+    notice.append(heading, text);
     
     const container = document.querySelector('.container main');
     if (container) {
@@ -83,21 +86,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Show the setup notice once, the first time the popup is opened
+  browserAPI.storage.local.get({ firstInstall: false }, (result) => {
+    if (browserAPI.runtime.lastError || !result.firstInstall) return;
+    showFirstInstallNotice();
+    browserAPI.storage.local.set({ firstInstall: false });
+  });
+
   // Load current settings
-  safeStorageGet(['enabled', 'brightness', 'schedule', 'startTime', 'endTime', 'firstInstall'], (result) => {
+  safeStorageGet(['enabled', 'brightness', 'schedule', 'startTime', 'endTime'], (result) => {
     const settings = {
       enabled: result.enabled || false,
-      brightness: result.brightness || 50,
+      brightness: result.brightness ?? 50,
       schedule: result.schedule || false,
       startTime: result.startTime || '20:00',
-      endTime: result.endTime || '06:00',
-      firstInstall: result.firstInstall || false
+      endTime: result.endTime || '06:00'
     };
-
-    // Show first install notice if needed
-    if (settings.firstInstall) {
-      showFirstInstallNotice();
-    }
 
     // Update UI elements
     toggle.checked = settings.enabled;
@@ -133,6 +137,11 @@ document.addEventListener('DOMContentLoaded', () => {
     debouncedBrightnessUpdate(value);
   });
 
+  // Save right away on release, in case the popup closes before the debounce
+  brightnessSlider.addEventListener('change', () => {
+    safeStorageSet({ brightness: parseInt(brightnessSlider.value) });
+  });
+
   // Schedule toggle
   if (scheduleToggle) {
     scheduleToggle.addEventListener('change', () => {
@@ -142,37 +151,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Time inputs
+  // Time inputs. A cleared field goes back to the saved time.
+  function saveTime(input, key, fallback) {
+    if (input.value) {
+      safeStorageSet({ [key]: input.value });
+      return;
+    }
+    safeStorageGet([key], (result) => {
+      input.value = result[key] || fallback;
+    });
+  }
+
   if (startTime) {
     startTime.addEventListener('change', () => {
-      safeStorageSet({ startTime: startTime.value });
+      saveTime(startTime, 'startTime', '20:00');
     });
   }
 
   if (endTime) {
     endTime.addEventListener('change', () => {
-      safeStorageSet({ endTime: endTime.value });
-    });
-  }
-
-  // Review button functionality
-  const reviewButton = document.getElementById('review-button');
-  if (reviewButton) {
-    reviewButton.addEventListener('click', () => {
-      // Open Chrome Web Store review page
-      const reviewUrl = 'https://chromewebstore.google.com/detail/blue-light-filter-blocker/aooknomoecjcbgegkfchifikmlcogfda/reviews?authuser=1';
-      
-      try {
-        if (browserAPI.tabs) {
-          browserAPI.tabs.create({ url: reviewUrl });
-        } else {
-          // Fallback for browsers that don't support tabs API in popup
-          window.open(reviewUrl, '_blank');
-        }
-      } catch (error) {
-        // Final fallback
-        window.open(reviewUrl, '_blank');
-      }
+      saveTime(endTime, 'endTime', '06:00');
     });
   }
 
@@ -183,9 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
         event.preventDefault();
         toggle.checked = !toggle.checked;
         toggle.dispatchEvent(new Event('change'));
-      } else if (event.target === reviewButton) {
-        event.preventDefault();
-        reviewButton.click();
       }
     }
   });

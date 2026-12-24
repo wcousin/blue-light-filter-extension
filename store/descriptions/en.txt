@@ -1,0 +1,28 @@
+Bright white pages can feel harsh at night. Blue Light Filter lays a warm amber tint over the websites you visit, so late reading, studying and work feel softer. Turn it on yourself, or let it switch on every evening.
+
+FEATURES
+• Adjustable strength from 0 to 100%, with changes shown instantly
+• Daily schedule with start and end times, including overnight (such as 8 PM to 6 AM)
+• Turns on and off at the right time without a page refresh
+• Toolbar icon shows at a glance whether the filter is enabled
+• Simple popup that follows your light or dark theme
+• Keyboard and screen reader friendly controls
+• Popup available in 13 languages
+• Free, with no account and no ads
+
+USEFUL FOR
+• Reading articles, docs and email in the evening
+• Late study sessions and night shifts
+• Anyone who finds a bright white screen uncomfortable in a dark room
+
+HOW TO START
+1. Install, then refresh tabs that were already open.
+2. Click the toolbar icon and turn on Enable Filter.
+3. Pick your strength. Around 40 to 60% is a good place to begin.
+4. Optional: turn on Schedule and set your start and end times.
+
+GOOD TO KNOW
+The tint covers web pages only. It can't cover the browser's own pages, the Chrome Web Store, other apps or full-screen video. If a tab was open before you installed, refresh it once.
+
+PRIVACY
+No tracking and no data collection. Chrome asks for access to all sites because the tint has to be added to each page you open. Page content is never read or sent anywhere. Your settings are saved in your browser's sync storage.

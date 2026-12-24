@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Filtro luce blu - Tonalità calda e comfort visivo"
+  },
+  "extDescription": {
+    "message": "Riduci la luce blu con una tonalità calda, più piacevole per gli occhi di sera. Regola l'intensità o imposta un orario."
+  },
+  "title": {
+    "message": "Filtro luce blu"
+  },
+  "enable": {
+    "message": "Attiva filtro"
+  },
+  "intensity": {
+    "message": "Intensità:"
+  },
+  "schedule": {
+    "message": "Orario"
+  },
+  "start": {
+    "message": "Inizio:"
+  },
+  "end": {
+    "message": "Fine:"
+  },
+  "setupTitle": {
+    "message": "Primo utilizzo"
+  },
+  "setupText": {
+    "message": "Ricarica le schede aperte per attivare il filtro su di esse."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Filtro de luz azul - Tom quente e conforto visual"
+  },
+  "extDescription": {
+    "message": "Reduza a luz azul com um tom quente, mais agradável para os olhos à noite. Ajuste a intensidade ou defina um horário."
+  },
+  "title": {
+    "message": "Filtro de luz azul"
+  },
+  "enable": {
+    "message": "Ativar filtro"
+  },
+  "intensity": {
+    "message": "Intensidade:"
+  },
+  "schedule": {
+    "message": "Horário"
+  },
+  "start": {
+    "message": "Início:"
+  },
+  "end": {
+    "message": "Fim:"
+  },
+  "setupTitle": {
+    "message": "Primeiro uso"
+  },
+  "setupText": {
+    "message": "Atualize as abas abertas para ativar o filtro nelas."
+  }
+}

@@ -4,28 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blue Light Filter</title>
+  <title data-i18n="title">Blue Light Filter</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
   <div class="container">
     <header>
-      <h1 class="title">Blue Light Filter</h1>
+      <h1 class="title" data-i18n="title">Blue Light Filter</h1>
     </header>
     
     <main>
       <div class="control-group">
-        <label class="switch" for="toggle" aria-label="Enable blue light filter">
+        <label class="switch" for="toggle">
           <input type="checkbox" id="toggle" role="switch" aria-checked="false">
           <span class="slider-switch" aria-hidden="true"></span>
-          <span class="switch-label">Enable Filter</span>
+          <span class="switch-label" data-i18n="enable">Enable Filter</span>
         </label>
       </div>
 
       <div class="control-group">
         <label for="brightness" class="control-label">
-          Filter Intensity: <span id="brightness-value">50%</span>
+          <span data-i18n="intensity">Filter Intensity:</span> <span id="brightness-value">50%</span>
         </label>
         <input 
           type="range" 
@@ -34,37 +34,30 @@
           min="0" 
           max="100" 
           value="50"
-          aria-label="Filter intensity percentage"
         >
       </div>
 
       <div class="control-group">
-        <label class="switch small" for="schedule-toggle" aria-label="Enable scheduled filtering">
+        <label class="switch small" for="schedule-toggle">
           <input type="checkbox" id="schedule-toggle" role="switch" aria-checked="false">
           <span class="slider-switch" aria-hidden="true"></span>
-          <span class="switch-label">Schedule</span>
+          <span class="switch-label" data-i18n="schedule">Schedule</span>
         </label>
       </div>
 
       <div id="schedule-settings" class="schedule-settings" style="display: none;">
         <div class="time-inputs">
           <div class="time-input-group">
-            <label for="start-time" class="time-label">Start:</label>
+            <label for="start-time" class="time-label" data-i18n="start">Start:</label>
             <input type="time" id="start-time" value="20:00" class="time-input">
           </div>
           <div class="time-input-group">
-            <label for="end-time" class="time-label">End:</label>
+            <label for="end-time" class="time-label" data-i18n="end">End:</label>
             <input type="time" id="end-time" value="06:00" class="time-input">
           </div>
         </div>
       </div>
     </main>
-    
-    <footer>
-      <button id="review-button" class="review-button" aria-label="Leave a review on Chrome Web Store">
-        ⭐ Rate us on Chrome Store
-      </button>
-    </footer>
   </div>
   <script src="popup.js"></script>
 </body>

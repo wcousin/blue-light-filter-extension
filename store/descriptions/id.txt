@@ -1,0 +1,17 @@
+Halaman putih bisa terasa menyilaukan di malam hari. Filter Cahaya Biru menambahkan warna kuning hangat pada situs yang Anda kunjungi, sehingga membaca, belajar, dan bekerja hingga larut terasa lebih nyaman. Aktifkan sendiri atau biarkan menyala setiap malam.
+
+FITUR
+• Intensitas 0 hingga 100% dengan perubahan langsung
+• Jadwal harian dengan waktu mulai dan selesai, termasuk semalaman
+• Menyala dan mati tepat waktu tanpa memuat ulang halaman
+• Jendela sederhana yang mengikuti tema terang atau gelap
+• Gratis, tanpa akun dan tanpa iklan
+
+CARA MEMULAI
+1. Instal, lalu muat ulang tab yang sudah terbuka.
+2. Klik ikon di toolbar dan aktifkan filter.
+3. Pilih intensitas dan, jika perlu, atur jadwal.
+
+PERLU DIKETAHUI: Warna hanya mencakup halaman web. Halaman browser sendiri, Chrome Web Store, aplikasi lain, dan video layar penuh tidak tercakup.
+
+PRIVASI: Tanpa pelacakan dan pengumpulan data. Pengaturan Anda disimpan di penyimpanan sinkronisasi browser.

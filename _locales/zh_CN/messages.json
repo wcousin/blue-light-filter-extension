@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "蓝光过滤器 - 暖色屏幕，夜间更舒适"
+  },
+  "extDescription": {
+    "message": "用暖色调减少蓝光，让夜间浏览更舒适。可调节强度，也可设置定时开启。不跟踪用户。"
+  },
+  "title": {
+    "message": "蓝光过滤器"
+  },
+  "enable": {
+    "message": "启用过滤器"
+  },
+  "intensity": {
+    "message": "过滤强度："
+  },
+  "schedule": {
+    "message": "定时"
+  },
+  "start": {
+    "message": "开始："
+  },
+  "end": {
+    "message": "结束："
+  },
+  "setupTitle": {
+    "message": "首次设置"
+  },
+  "setupText": {
+    "message": "请刷新已打开的标签页，以便在这些页面上启用过滤器。"
+  }
+}

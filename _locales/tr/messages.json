@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Mavi Işık Filtresi - Sıcak Ekran Tonu"
+  },
+  "extDescription": {
+    "message": "Geceleri gözler için daha rahat, sıcak bir ekran tonuyla mavi ışığı azaltın. Yoğunluğu ayarlayın veya zamanlayın."
+  },
+  "title": {
+    "message": "Mavi Işık Filtresi"
+  },
+  "enable": {
+    "message": "Filtreyi aç"
+  },
+  "intensity": {
+    "message": "Yoğunluk:"
+  },
+  "schedule": {
+    "message": "Zamanlama"
+  },
+  "start": {
+    "message": "Başlangıç:"
+  },
+  "end": {
+    "message": "Bitiş:"
+  },
+  "setupTitle": {
+    "message": "İlk kurulum"
+  },
+  "setupText": {
+    "message": "Filtreyi açık sekmelerde etkinleştirmek için sekmeleri yenileyin."
+  }
+}

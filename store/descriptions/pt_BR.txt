@@ -1,0 +1,17 @@
+Páginas brancas podem incomodar à noite. O Filtro de luz azul aplica um tom âmbar quente aos sites que você visita, para que ler, estudar ou trabalhar até tarde seja mais agradável. Ative quando quiser ou deixe que ele ligue toda noite.
+
+RECURSOS
+• Intensidade ajustável de 0 a 100%, com mudanças na hora
+• Horário diário com início e fim, inclusive durante a madrugada
+• Liga e desliga na hora certa sem recarregar a página
+• Janela simples que segue seu tema claro ou escuro
+• Grátis, sem conta e sem anúncios
+
+COMO COMEÇAR
+1. Instale e atualize as abas que já estavam abertas.
+2. Clique no ícone da barra e ative o filtro.
+3. Escolha a intensidade e, se quiser, defina um horário.
+
+BOM SABER: O tom cobre apenas páginas da web. Ele não cobre as páginas do próprio navegador, a Chrome Web Store, outros aplicativos nem vídeos em tela cheia.
+
+PRIVACIDADE: Sem rastreamento e sem coleta de dados. Suas configurações ficam no armazenamento sincronizado do navegador.

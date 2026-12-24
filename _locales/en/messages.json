@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Blue Light Filter - Warm Screen Tint & Eye Comfort"
+  },
+  "extDescription": {
+    "message": "Cut blue light with a warm screen tint that's easier on your eyes at night. Adjust the strength or set a schedule. No tracking."
+  },
+  "title": {
+    "message": "Blue Light Filter"
+  },
+  "enable": {
+    "message": "Enable Filter"
+  },
+  "intensity": {
+    "message": "Filter Intensity:"
+  },
+  "schedule": {
+    "message": "Schedule"
+  },
+  "start": {
+    "message": "Start:"
+  },
+  "end": {
+    "message": "End:"
+  },
+  "setupTitle": {
+    "message": "First Time Setup"
+  },
+  "setupText": {
+    "message": "Please refresh any open tabs to activate the filter on existing pages."
+  }
+}

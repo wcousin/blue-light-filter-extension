@@ -1,35 +1,32 @@
-// Cross-browser compatibility
-const browserAPI = (function() {
-  if (typeof browser !== 'undefined') {
-    return browser; // Firefox
-  }
-  return chrome; // Chrome, Edge
-})();
+// The chrome.* namespace with callbacks works in Chrome, Edge, Firefox and Safari
+const browserAPI = chrome;
 
-let overlay;
-let settings = { 
-  enabled: false, 
+const DEFAULTS = {
+  enabled: false,
   brightness: 50,
   schedule: false,
   startTime: '20:00',
-  endTime: '06:00',
-  firstInstall: false
+  endTime: '06:00'
 };
-let isInitialized = false;
+
+let settings = { ...DEFAULTS };
+let overlay = null;
 let scheduleTimer = null;
-let lastScheduleState = null;
+let reattachTimer = null;
 
-// Improved overlay creation with better error handling
-function createOverlay() {
-  if (overlay || !document.documentElement) return;
+// Attach the overlay to <html>, so it can appear before <body> exists and
+// survives pages that replace their <body>
+function ensureOverlay() {
+  const root = document.documentElement;
+  if (!(root instanceof HTMLElement)) return; // e.g. standalone SVG or XML files
 
-  try {
+  if (!overlay) {
     overlay = document.createElement('div');
     overlay.id = 'blue-light-filter-overlay';
     overlay.setAttribute('data-blue-light-filter', 'true');
-    
-    // Enhanced CSS with better browser compatibility
+    overlay.setAttribute('aria-hidden', 'true');
     overlay.style.cssText = `
+      display: block !important;
       position: fixed !important;
       top: 0 !important;
       left: 0 !important;
@@ -45,354 +42,105 @@ function createOverlay() {
       box-shadow: none !important;
       background-clip: border-box !important;
     `;
-    
-    updateOverlay();
-    
-    // Append to document element for better compatibility
-    const target = document.body || document.documentElement;
-    if (target) {
-      target.appendChild(overlay);
-    }
-  } catch (error) {
-    console.warn('Blue Light Filter: Could not create overlay', error);
+  }
+
+  if (overlay.parentNode !== root) {
+    root.appendChild(overlay);
   }
 }
 
-// Improved overlay update with better color calculation
-function updateOverlay() {
-  if (!overlay) return;
+function toMinutes(time, fallback) {
+  const valid = /^\d{1,2}:\d{2}/.test(time) ? time : fallback;
+  const [hours, minutes] = valid.split(':').map(Number);
+  return hours * 60 + minutes;
+}
 
-  try {
-    const { enabled, brightness } = settings;
-    
-    // Check if filter should be active based on schedule
-    const shouldBeActive = enabled && (!settings.schedule || isWithinSchedule());
-    
-    if (!shouldBeActive) {
+// The start minute is included and the end minute is not
+function isWithinSchedule() {
+  const now = new Date();
+  const current = now.getHours() * 60 + now.getMinutes();
+  const start = toMinutes(settings.startTime, DEFAULTS.startTime);
+  const end = toMinutes(settings.endTime, DEFAULTS.endTime);
+
+  if (start === end) return true; // Same start and end means all day
+  if (start > end) return current >= start || current < end; // Overnight
+  return current >= start && current < end;
+}
+
+function updateOverlay() {
+  const active = settings.enabled && (!settings.schedule || isWithinSchedule());
+
+  if (!active) {
+    if (overlay) {
       overlay.style.opacity = '0';
       overlay.style.visibility = 'hidden';
-      return;
     }
-    
-    // Improved color calculation for better blue light filtering
-    const intensity = Math.max(0, Math.min(100, brightness)) / 100;
-    
-    // Warmer color palette that effectively reduces blue light
-    const r = 255;
-    const g = Math.round(200 - (50 * intensity)); // 150-200 range
-    const b = Math.round(100 - (80 * intensity)); // 20-100 range
-    
-    overlay.style.backgroundColor = `rgba(${r}, ${g}, ${b}, ${intensity * 0.6})`;
-    overlay.style.opacity = '1';
-    overlay.style.visibility = 'visible';
-  } catch (error) {
-    console.warn('Blue Light Filter: Could not update overlay', error);
+    return;
+  }
+
+  ensureOverlay();
+  if (!overlay) return;
+
+  const intensity = Math.max(0, Math.min(100, settings.brightness)) / 100;
+  const g = Math.round(200 - 50 * intensity); // 150-200 range
+  const b = Math.round(100 - 80 * intensity); // 20-100 range
+
+  overlay.style.backgroundColor = `rgba(255, ${g}, ${b}, ${intensity * 0.6})`;
+  overlay.style.opacity = '1';
+  overlay.style.visibility = 'visible';
+}
+
+// Update the filter now, then again at each minute boundary while a schedule
+// is in use and the tab is visible
+function refresh() {
+  clearTimeout(scheduleTimer);
+  updateOverlay();
+
+  if (settings.enabled && settings.schedule && !document.hidden) {
+    scheduleTimer = setTimeout(refresh, 60000 - (Date.now() % 60000) + 50);
   }
 }
 
-// Schedule functionality
-function isWithinSchedule() {
-  if (!settings.schedule) return true;
-  
-  const now = new Date();
-  const currentTime = now.getHours() * 60 + now.getMinutes();
-  
-  const [startHour, startMin] = settings.startTime.split(':').map(Number);
-  const [endHour, endMin] = settings.endTime.split(':').map(Number);
-  
-  const startTime = startHour * 60 + startMin;
-  const endTime = endHour * 60 + endMin;
-  
-  // Handle overnight schedules (e.g., 20:00 to 06:00)
-  if (startTime > endTime) {
-    return currentTime >= startTime || currentTime <= endTime;
-  }
-  
-  return currentTime >= startTime && currentTime <= endTime;
-}
+browserAPI.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'sync') return;
 
-// Real-time schedule monitoring
-function checkScheduleStatus() {
-  if (!settings.schedule || !settings.enabled) return;
-  
-  try {
-    const currentScheduleState = isWithinSchedule();
-    
-    // Only update if the schedule state has changed
-    if (lastScheduleState !== null && lastScheduleState !== currentScheduleState) {
-      updateOverlay();
+  for (const key of Object.keys(changes)) {
+    if (key in DEFAULTS) {
+      settings[key] = changes[key].newValue ?? DEFAULTS[key];
     }
-    
-    lastScheduleState = currentScheduleState;
-  } catch (error) {
-    console.warn('Blue Light Filter: Schedule check failed', error);
   }
-}
-
-// Start the schedule monitoring timer
-function startScheduleTimer() {
-  // Clear any existing timer
-  stopScheduleTimer();
-  
-  if (settings.schedule && settings.enabled) {
-    // Set initial state
-    lastScheduleState = isWithinSchedule();
-    
-    // Check every minute (60000ms)
-    scheduleTimer = setInterval(checkScheduleStatus, 60000);
-    
-    // Also check at the next minute boundary for more precise timing
-    const now = new Date();
-    const msUntilNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds();
-    
-    setTimeout(() => {
-      checkScheduleStatus();
-      // Restart timer to align with minute boundaries
-      if (scheduleTimer) {
-        clearInterval(scheduleTimer);
-        scheduleTimer = setInterval(checkScheduleStatus, 60000);
-      }
-    }, msUntilNextMinute);
-  }
-}
-
-// Stop the schedule monitoring timer
-function stopScheduleTimer() {
-  if (scheduleTimer) {
-    clearInterval(scheduleTimer);
-    scheduleTimer = null;
-  }
-  lastScheduleState = null;
-}
-
-// Improved initialization with better error handling
-function initializeFilter() {
-  if (isInitialized) return;
-  
-  try {
-    // Wait for DOM to be ready
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initializeFilter);
-      return;
-    }
-    
-    // Create overlay when document is ready
-    if (document.documentElement) {
-      createOverlay();
-      isInitialized = true;
-    } else {
-      // Fallback for edge cases
-      setTimeout(initializeFilter, 100);
-    }
-  } catch (error) {
-    console.warn('Blue Light Filter: Initialization failed', error);
-  }
-}
-
-// Remove existing overlay (cleanup)
-function removeOverlay() {
-  if (overlay && overlay.parentNode) {
-    overlay.parentNode.removeChild(overlay);
-    overlay = null;
-  }
-}
-
-// Handle page navigation and dynamic content
-function handlePageChange() {
-  if (overlay && !document.contains(overlay)) {
-    overlay = null;
-    createOverlay();
-  }
-}
-
-// Show first-time installation alert
-function showFirstInstallAlert() {
-  if (!settings.firstInstall) return;
-  
-  try {
-    // Create a styled alert overlay
-    const alertOverlay = document.createElement('div');
-    alertOverlay.id = 'blue-light-filter-install-alert';
-    alertOverlay.style.cssText = `
-      position: fixed !important;
-      top: 20px !important;
-      right: 20px !important;
-      width: 320px !important;
-      max-width: calc(100vw - 40px) !important;
-      background: #2c3e50 !important;
-      color: white !important;
-      padding: 16px !important;
-      border-radius: 8px !important;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
-      z-index: 2147483647 !important;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-      font-size: 14px !important;
-      line-height: 1.4 !important;
-      border: none !important;
-      margin: 0 !important;
-      animation: slideInRight 0.3s ease-out !important;
-    `;
-    
-    alertOverlay.innerHTML = `
-      <div style="display: flex; align-items: flex-start; gap: 12px;">
-        <div style="flex-shrink: 0; width: 24px; height: 24px; background: #3498db; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;">!</div>
-        <div style="flex: 1;">
-          <div style="font-weight: 600; margin-bottom: 8px; color: #ecf0f1;">Blue Light Filter Installed</div>
-          <div style="margin-bottom: 12px; color: #bdc3c7;">Please refresh this page to activate the blue light filter on existing tabs.</div>
-          <div style="display: flex; gap: 8px;">
-            <button id="refresh-page-btn" style="background: #3498db; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; font-weight: 500;">Refresh Page</button>
-            <button id="dismiss-alert-btn" style="background: transparent; color: #bdc3c7; border: 1px solid #4a5f7a; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">Dismiss</button>
-          </div>
-        </div>
-      </div>
-    `;
-    
-    // Add animation keyframes
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideInRight {
-        from {
-          transform: translateX(100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-    
-    document.body.appendChild(alertOverlay);
-    
-    // Handle button clicks
-    const refreshBtn = alertOverlay.querySelector('#refresh-page-btn');
-    const dismissBtn = alertOverlay.querySelector('#dismiss-alert-btn');
-    
-    refreshBtn.addEventListener('click', () => {
-      // Mark as no longer first install
-      browserAPI.storage.sync.set({ firstInstall: false });
-      window.location.reload();
-    });
-    
-    dismissBtn.addEventListener('click', () => {
-      // Mark as no longer first install and remove alert
-      browserAPI.storage.sync.set({ firstInstall: false });
-      alertOverlay.remove();
-      style.remove();
-    });
-    
-    // Auto-dismiss after 10 seconds
-    setTimeout(() => {
-      if (document.contains(alertOverlay)) {
-        browserAPI.storage.sync.set({ firstInstall: false });
-        alertOverlay.style.animation = 'slideInRight 0.3s ease-out reverse';
-        setTimeout(() => {
-          if (document.contains(alertOverlay)) {
-            alertOverlay.remove();
-            style.remove();
-          }
-        }, 300);
-      }
-    }, 10000);
-    
-  } catch (error) {
-    console.warn('Blue Light Filter: Could not show install alert', error);
-    // Still mark as no longer first install
-    browserAPI.storage.sync.set({ firstInstall: false });
-  }
-}
-
-// Load settings and initialize
-function loadSettings() {
-  try {
-    browserAPI.storage.sync.get(['enabled', 'brightness', 'schedule', 'startTime', 'endTime', 'firstInstall'], (result) => {
-      if (browserAPI.runtime.lastError) {
-        console.warn('Blue Light Filter: Storage error', browserAPI.runtime.lastError);
-        return;
-      }
-      
-      settings = { ...settings, ...result };
-      initializeFilter();
-      
-      // Start schedule monitoring
-      startScheduleTimer();
-      
-      // Show first install alert if needed
-      if (settings.firstInstall && document.body) {
-        setTimeout(showFirstInstallAlert, 1000); // Delay to ensure page is loaded
-      }
-    });
-  } catch (error) {
-    console.warn('Blue Light Filter: Could not load settings', error);
-    initializeFilter(); // Initialize with defaults
-  }
-}
-
-// Listen for storage changes
-try {
-  browserAPI.storage.onChanged.addListener((changes, namespace) => {
-    if (namespace === 'sync') {
-      let shouldUpdate = false;
-      let scheduleSettingsChanged = false;
-      
-      for (let key in changes) {
-        if (settings.hasOwnProperty(key)) {
-          settings[key] = changes[key].newValue;
-          shouldUpdate = true;
-          
-          // Check if schedule-related settings changed
-          if (key === 'schedule' || key === 'enabled' || key === 'startTime' || key === 'endTime') {
-            scheduleSettingsChanged = true;
-          }
-        }
-      }
-      
-      if (shouldUpdate) {
-        updateOverlay();
-        
-        // Restart schedule timer if schedule settings changed
-        if (scheduleSettingsChanged) {
-          startScheduleTimer();
-        }
-      }
-    }
-  });
-} catch (error) {
-  console.warn('Blue Light Filter: Could not set up storage listener', error);
-}
-
-window.addEventListener('focus', handlePageChange);
-
-// Handle navigation in SPAs
-let lastUrl = location.href;
-new MutationObserver(() => {
-  const url = location.href;
-  if (url !== lastUrl) {
-    lastUrl = url;
-    setTimeout(handlePageChange, 100);
-  }
-}).observe(document, { subtree: true, childList: true });
-
-// Initialize
-loadSettings();
-
-// Cleanup on page unload
-window.addEventListener('beforeunload', () => {
-  removeOverlay();
-  stopScheduleTimer();
+  refresh();
 });
 
-// Additional cleanup for page visibility changes
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    // Page is hidden, stop timer to save resources
-    stopScheduleTimer();
-  } else {
-    // Page is visible again, restart timer if needed
-    if (settings.schedule && settings.enabled) {
-      startScheduleTimer();
-    }
-    handlePageChange();
+browserAPI.storage.sync.get(DEFAULTS, (result) => {
+  if (browserAPI.runtime.lastError) {
+    console.warn('Blue Light Filter: Storage error', browserAPI.runtime.lastError);
+    return;
   }
+  settings = { ...DEFAULTS, ...result };
+  refresh();
 });
+
+// Catch up after the tab was hidden or restored with the Back button
+document.addEventListener('visibilitychange', refresh);
+window.addEventListener('pageshow', refresh);
+
+// Put the overlay back if the page removes it. The delay avoids a tight loop
+// with pages that remove unknown elements.
+const observer = new MutationObserver(() => {
+  if (!overlay || overlay.parentNode === document.documentElement) return;
+  clearTimeout(reattachTimer);
+  reattachTimer = setTimeout(() => {
+    watchRoot();
+    updateOverlay();
+  }, 100);
+});
+
+function watchRoot() {
+  observer.disconnect();
+  observer.observe(document, { childList: true });
+  if (document.documentElement) {
+    observer.observe(document.documentElement, { childList: true });
+  }
+}
+watchRoot();

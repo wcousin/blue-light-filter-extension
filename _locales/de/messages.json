@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Blaulichtfilter - Warmer Farbton für die Augen"
+  },
+  "extDescription": {
+    "message": "Weniger blaues Licht durch einen warmen Farbton, abends angenehmer für die Augen. Stärke anpassen oder Zeitplan festlegen."
+  },
+  "title": {
+    "message": "Blaulichtfilter"
+  },
+  "enable": {
+    "message": "Filter aktivieren"
+  },
+  "intensity": {
+    "message": "Filterstärke:"
+  },
+  "schedule": {
+    "message": "Zeitplan"
+  },
+  "start": {
+    "message": "Beginn:"
+  },
+  "end": {
+    "message": "Ende:"
+  },
+  "setupTitle": {
+    "message": "Erste Einrichtung"
+  },
+  "setupText": {
+    "message": "Bitte lade geöffnete Tabs neu, um den Filter dort zu aktivieren."
+  }
+}

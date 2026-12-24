@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "Filtre lumière bleue - Teinte chaude et confort"
+  },
+  "extDescription": {
+    "message": "Réduisez la lumière bleue avec une teinte chaude, plus agréable le soir. Réglez l'intensité ou programmez un horaire."
+  },
+  "title": {
+    "message": "Filtre lumière bleue"
+  },
+  "enable": {
+    "message": "Activer le filtre"
+  },
+  "intensity": {
+    "message": "Intensité :"
+  },
+  "schedule": {
+    "message": "Horaire"
+  },
+  "start": {
+    "message": "Début :"
+  },
+  "end": {
+    "message": "Fin :"
+  },
+  "setupTitle": {
+    "message": "Première utilisation"
+  },
+  "setupText": {
+    "message": "Actualisez les onglets ouverts pour y activer le filtre."
+  }
+}

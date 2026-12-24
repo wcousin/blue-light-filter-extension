@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "ブルーライトフィルター - 暖色で目にやさしい画面"
+  },
+  "extDescription": {
+    "message": "暖色の画面でブルーライトを軽減し、夜のブラウジングを快適に。強さの調整やスケジュール設定が可能。追跡なし。"
+  },
+  "title": {
+    "message": "ブルーライトフィルター"
+  },
+  "enable": {
+    "message": "フィルターを有効化"
+  },
+  "intensity": {
+    "message": "フィルターの強さ:"
+  },
+  "schedule": {
+    "message": "スケジュール"
+  },
+  "start": {
+    "message": "開始:"
+  },
+  "end": {
+    "message": "終了:"
+  },
+  "setupTitle": {
+    "message": "初回設定"
+  },
+  "setupText": {
+    "message": "開いているタブで有効にするには、タブを再読み込みしてください。"
+  }
+}

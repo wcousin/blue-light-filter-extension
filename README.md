@@ -44,7 +44,7 @@ A lightweight, cross-browser blue light filter extension that helps reduce eye s
 ## Technical Improvements
 
 ### Cross-Browser Compatibility
-- Uses feature detection for `browser` vs `chrome` APIs
+- Uses the `chrome.*` API namespace, which Firefox and Safari also support
 - Supports both Manifest V2 and V3
 - Handles different browser action APIs (`action` vs `browserAction`)
 
@@ -53,7 +53,7 @@ A lightweight, cross-browser blue light filter extension that helps reduce eye s
 - **Enhanced error handling**: Graceful fallbacks for storage and DOM operations
 - **Performance optimizations**: Debounced updates and efficient re-rendering
 - **SPA compatibility**: Handles single-page application navigation
-- **Frame support**: Works correctly in iframes and embedded content
+- **Frame support**: One overlay covers the whole page, including iframes
 
 ### Accessibility
 - Full keyboard navigation support
@@ -78,6 +78,8 @@ A lightweight, cross-browser blue light filter extension that helps reduce eye s
 ├── popup.html          # Extension popup interface
 ├── popup.js           # Popup functionality
 ├── styles.css        # Popup and UI styles
+├── _locales/        # Translated name, summary and popup text
+├── store/           # Store descriptions and images (not packaged)
 └── icons/           # Extension icons
     ├── icon16.png
     ├── icon48.png
@@ -92,7 +94,7 @@ A lightweight, cross-browser blue light filter extension that helps reduce eye s
 
 **Firefox (Manifest V2):**
 - Rename `manifest-v2.json` to `manifest.json`
-- Uses persistent background script
+- Uses a non-persistent background script
 
 ### Testing
 - Test on multiple browsers and versions
@@ -112,6 +114,22 @@ A lightweight, cross-browser blue light filter extension that helps reduce eye s
 MIT License - feel free to use and modify as needed.
 
 ## Changelog
+
+### v3.2
+- New store name and summary
+- Popup and store text translated into 12 more languages
+
+### v3.1
+- Removed the unused `activeTab` permission and unused web-accessible icons
+- Updates no longer reset saved settings
+- Schedule catches up when a hidden tab is shown again
+- Filter stays on after cancelled navigation and the Back button
+- Iframes are no longer tinted twice
+- Filter appears earlier while pages load
+- Toolbar icon is gray when the filter is off
+- Fixed light-mode schedule labels, 0% intensity and cleared time fields
+- Replaced the in-page install alert with a one-time popup notice
+- Removed the review button
 
 ### v3.0
 - Added cross-browser compatibility

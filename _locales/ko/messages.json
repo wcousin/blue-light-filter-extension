@@ -1,0 +1,32 @@
+{
+  "extName": {
+    "message": "블루라이트 필터 - 눈이 편안한 따뜻한 화면"
+  },
+  "extDescription": {
+    "message": "따뜻한 화면 색조로 블루라이트를 줄여 밤에도 편안하게 브라우징하세요. 강도 조절과 예약 설정을 지원합니다. 추적 없음."
+  },
+  "title": {
+    "message": "블루라이트 필터"
+  },
+  "enable": {
+    "message": "필터 사용"
+  },
+  "intensity": {
+    "message": "필터 강도:"
+  },
+  "schedule": {
+    "message": "예약"
+  },
+  "start": {
+    "message": "시작:"
+  },
+  "end": {
+    "message": "종료:"
+  },
+  "setupTitle": {
+    "message": "처음 설정"
+  },
+  "setupText": {
+    "message": "열려 있는 탭에서 필터를 사용하려면 탭을 새로고침하세요."
+  }
+}

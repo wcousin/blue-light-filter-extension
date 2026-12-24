@@ -1,47 +1,40 @@
-// Cross-browser compatibility
-const browserAPI = (function() {
-  if (typeof browser !== 'undefined') {
-    return browser; // Firefox
-  }
-  return chrome; // Chrome, Edge
-})();
+// The chrome.* namespace with callbacks works in Chrome, Edge, Firefox and Safari
+const browserAPI = chrome;
 
-// Initialize extension settings
+// Settings are never written here: the popup and content script supply defaults
+// for anything missing, so updates and new devices can't overwrite saved values.
 browserAPI.runtime.onInstalled.addListener((details) => {
-  const defaultSettings = { 
-    enabled: false, 
-    brightness: 50,
-    schedule: false,
-    startTime: '20:00',
-    endTime: '06:00',
-    firstInstall: details.reason === 'install'
-  };
-  
-  browserAPI.storage.sync.set(defaultSettings);
+  if (details.reason === 'install') {
+    browserAPI.storage.local.set({ firstInstall: true });
+  }
+  // Older versions kept this flag in synced storage
+  browserAPI.storage.sync.remove('firstInstall');
 });
 
-// Handle extension icon updates
 function updateIcon(enabled) {
-  const iconPath = enabled ? {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png", 
-    "128": "icons/icon128.png"
-  } : {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+  const suffix = enabled ? '' : '-off';
+  const path = {
+    16: `icons/icon16${suffix}.png`,
+    48: `icons/icon48${suffix}.png`,
+    128: `icons/icon128${suffix}.png`
   };
-  
-  if (browserAPI.action) {
-    browserAPI.action.setIcon({ path: iconPath });
-  } else if (browserAPI.browserAction) {
-    browserAPI.browserAction.setIcon({ path: iconPath });
-  }
+  (browserAPI.action || browserAPI.browserAction).setIcon({ path });
 }
 
-// Listen for storage changes to update icon
-browserAPI.storage.onChanged.addListener((changes) => {
-  if (changes.enabled) {
-    updateIcon(changes.enabled.newValue);
+function syncIcon() {
+  browserAPI.storage.sync.get({ enabled: false }, (result) => {
+    if (browserAPI.runtime.lastError) return;
+    updateIcon(result.enabled);
+  });
+}
+
+browserAPI.storage.onChanged.addListener((changes, area) => {
+  if (area === 'sync' && changes.enabled) {
+    updateIcon(Boolean(changes.enabled.newValue));
   }
 });
+
+// Icon changes don't survive a browser restart. The listener wakes this script
+// at startup, and the call below covers installs, updates and re-enabling.
+browserAPI.runtime.onStartup.addListener(syncIcon);
+syncIcon();

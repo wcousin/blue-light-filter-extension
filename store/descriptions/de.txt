@@ -1,0 +1,17 @@
+Weiße Seiten können abends grell wirken. Der Blaulichtfilter legt einen warmen Bernsteinton über die Websites, die du besuchst. So wird spätes Lesen, Lernen und Arbeiten angenehmer. Schalte ihn selbst ein oder lass ihn jeden Abend automatisch starten.
+
+FUNKTIONEN
+• Stärke von 0 bis 100 % einstellbar, sofort sichtbar
+• Täglicher Zeitplan mit Beginn und Ende, auch über Nacht
+• Schaltet sich pünktlich ein und aus, ohne die Seite neu zu laden
+• Einfaches Menü, passend zu hellem oder dunklem Design
+• Kostenlos, ohne Konto und ohne Werbung
+
+SO GEHT'S
+1. Installieren und bereits geöffnete Tabs neu laden.
+2. Auf das Symbol in der Symbolleiste klicken und den Filter aktivieren.
+3. Stärke wählen und bei Bedarf einen Zeitplan festlegen.
+
+GUT ZU WISSEN: Der Farbton gilt nur für Webseiten. Browsereigene Seiten, der Chrome Web Store, andere Programme und Vollbildvideos werden nicht erfasst.
+
+DATENSCHUTZ: Kein Tracking und keine Datenerfassung. Deine Einstellungen liegen im Synchronisierungsspeicher des Browsers.
