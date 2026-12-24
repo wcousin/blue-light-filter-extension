@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#1b2430;font-family:"Avenir Next",system-ui;color:#fff}
+#bg,#dawn{position:absolute;inset:0}#bg{background:radial-gradient(1200px 800px at 45% 60%,#2a3646,#141b25)}
+#dawn{background:linear-gradient(#54789b,#e0a985)}
+.cap{position:absolute;left:0;right:0;top:62px;text-align:center;font-weight:700;font-size:84px;letter-spacing:-.02em;line-height:1.1;opacity:0}
+.cap em{font-style:normal;color:#ffc77d}
+#win{position:absolute;top:230px;width:1180px;height:960px;border-radius:20px;overflow:hidden;background:#fff}
+#bar{height:54px;background:#dfe3e8;display:flex;align-items:center;gap:11px;padding:0 22px}#bar i{width:15px;height:15px;border-radius:50%;background:#b3bac3}
+#bar img{width:28px;height:28px;margin-left:auto}
+#page{position:absolute;inset:54px 0 0;background:#fff;color:#1c1c1c;font-family:Georgia,serif}
+#page nav{font:600 24px system-ui;padding:24px 60px;border-bottom:1px solid #e3e6ea;display:flex;gap:40px}#page nav b{margin-right:auto;font-size:29px}
+#page main{padding:42px 60px}#page h1{font-size:62px;line-height:1.1;margin-bottom:16px}#page small{font:21px system-ui;color:#667}
+.im{height:250px;border-radius:14px;margin:28px 0;background:linear-gradient(#7db7ee,#cfe6fa 55%,#5f9a6a 56%,#3f7a50)}#page p{font-size:29px;line-height:1.55}
+#tint{position:absolute;inset:0}
+#pop{position:absolute;left:1345px;top:250px;width:280px;transform-origin:0 0;border:0;border-radius:10px;box-shadow:0 14px 40px #0008;background:#f8f9fa}
+#cur{position:absolute;width:52px;height:52px;filter:drop-shadow(0 3px 5px #0007)}
+#clock{position:absolute;left:1345px;top:915px;width:476px;text-align:center;background:#141b25;border-radius:22px;padding:18px 38px;font-weight:700;font-size:66px;font-variant-numeric:tabular-nums;box-shadow:0 14px 40px #0006}
+#facts{position:absolute;inset:0;background:#141b25;display:flex;flex-direction:column;justify-content:center;gap:34px;padding-left:560px}
+#facts div{font-weight:700;font-size:120px;line-height:1.1;letter-spacing:-.02em}#facts em{font-style:normal;color:#ffc77d}
+#end{position:absolute;inset:0;background:#ffe3b8;color:#2a1a0c;text-align:center}
+#end img{width:210px;margin-top:190px}#end h1{font-size:128px;letter-spacing:-.025em;line-height:1.1;margin-top:26px}
+#end p{font-size:50px;color:#6b4a2b;font-weight:500;margin-top:10px}
+#btn{display:inline-block;margin-top:54px;background:#2a1a0c;color:#ffe3b8;font-weight:700;font-size:56px;padding:28px 72px;border-radius:999px}
+</style></head><body>
+<div id="bg"></div><div id="dawn"></div>
+<div class="cap" id="c1">Reading late?</div>
+<div class="cap" id="c2">A <em>warm tint</em> for the websites you visit</div>
+<div class="cap" id="c3">Choose <em>your strength</em></div>
+<div class="cap" id="c4">On every evening, <em>off by morning</em></div>
+<div id="win"><div id="bar"><i></i><i></i><i></i><img id="ic"></div><div id="page">
+<nav><b>The Evening Reader</b><span>Essays</span><span>Science</span><span>Travel</span></nav>
+<main><h1>A slow walk along the northern coast</h1><small>12 minute read</small><div class="im"></div>
+<p>The path begins behind the old harbour and climbs quickly. By the second mile the village is a scatter of white walls.</p></main>
+<div id="tint"></div></div></div>
+<iframe id="pop" src="/popup.html" scrolling="no"></iframe>
+<div id="clock"></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M5 2l14 11-6.3.8 3.6 6.9-2.8 1.4-3.5-7L5 19.500z" fill="#111" stroke="#fff" stroke-width="1.4"/></svg>
+<div id="facts"><div id="f0">No <em>account</em></div><div id="f1">No <em>ads</em></div><div id="f2">No <em>tracking</em></div></div>
+<div id="end"><img src="/icons/icon128.png" id="ei"><h1>Blue Light Filter</h1><p>Warm screen tint for Chrome</p><div id="btn">Add to Chrome. It&rsquo;s free.</div></div>
+<script type="module">
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a));
+const ease=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const words=await(await fetch('voice-words.json')).json();
+const at=(w,n=0)=>{const x=words.filter(x=>x.w===w)[n];if(!x)throw new Error('no word '+w);return x.s};
+const L=.15,T=window.T={B:at('Blue')-L,ON:at('warm'),C:at('Choose')-L,LIGHT:at('light'),DEEP:at('deep'),D:at('Set')-L,EVE:at('evening'),MOR:at('morning.'),E:at('No')-L,F:at('Add')-L,END:words.at(-1).e+2.8};
+const fade=(id,t,a,b)=>{const i=ease(seg(t,a,a+.4)),o=1-seg(t,b-.18,b);$(id).style.opacity=i*o;$(id).style.transform=`translateY(${(1-i)*28}px)`};
+const show=(id,on)=>$(id).style.display=on?'':'none';
+let d;const S=1.7;
+window.seek=t=>{
+  const m=io(seg(t,T.B,T.B+.7));
+  fade('c1',t,.1,T.B);fade('c2',t,T.B+.1,T.C);fade('c3',t,T.C,T.D);fade('c4',t,T.D,T.E);
+  if(t<.1){$('c1').style.opacity=1;$('c1').style.transform=''}
+  $('win').style.left=mix(370,100,m)+'px';
+  // settings at time t
+  const sched=t>=T.D+.45,on=t>=T.ON;
+  let br=60;
+  if(t>=T.C){br=mix(60,25,io(seg(t,T.C+.5,T.LIGHT)));br=mix(br,100,io(seg(t,T.LIGHT+.45,T.DEEP+.35)));}
+  if(t>=T.D)br=mix(100,60,io(seg(t,T.D,T.D+.4)));
+  br=Math.round(br);
+  // clock: 7:30 PM, 8:00 PM on "evening", 6:00 AM on "morning"
+  const mins=t<T.EVE?mix(1170,1200,seg(t,T.D+.3,T.EVE)):mix(1200,1800,io(seg(t,T.EVE+.45,T.MOR+.1)));
+  const mm=Math.floor(mins+1e-6)%1440,h=Math.floor(mm/60);
+  $('clock').textContent=`${h%12||12}:${String(mm%60).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+  const within=mm>=1200||mm<360;
+  show('clock',t>=T.D);$('clock').style.opacity=ease(seg(t,T.D+.1,T.D+.5));
+  $('dawn').style.opacity=t>=T.D?.75*io(seg(mins,1640,1800)):0;
+  // same colour formula as content.js; a quick fade keeps the change readable
+  let k=on?seg(t,T.ON,T.ON+.35):0;
+  if(sched)k=within?(mins<1210?seg(t,T.EVE,T.EVE+.35):1):(t>T.EVE?1-seg(t,T.MOR+.1,T.MOR+.4):1-seg(t,T.D+.45,T.D+.8));
+  const i=br/100;$('tint').style.background=`rgba(255,${Math.round(200-50*i)},${Math.round(100-80*i)},${i*.6*k})`;
+  $('win').style.boxShadow=`0 0 ${mix(150,70,k)}px ${mix(20,0,k)}px rgba(255,${mix(255,190,k)},${mix(255,110,k)},${mix(.4,.16,k)})`;
+  $('ic').src=on?'/icons/icon48.png':'/icons/icon48-off.png';
+  // the real popup, driven directly
+  d.getElementById('toggle').checked=on;d.getElementById('brightness').value=br;d.getElementById('brightness-value').textContent=br+'%';
+  d.getElementById('schedule-toggle').checked=sched;d.getElementById('schedule-settings').style.display=sched?'block':'none';
+  const p=$('pop'),q=ease(seg(t,T.B+.3,T.B+.8));p.style.height=d.querySelector('.container').offsetHeight+'px';
+  p.style.opacity=q;p.style.transform=`translateY(${(1-q)*50}px) scale(${S})`;
+  // cursor follows the actual control positions
+  const pos=(id,f=.5)=>{const e=d.getElementById(id),r=(e.type==='range'?e:e.nextElementSibling).getBoundingClientRect(),tw=e.type==='range'?10+(r.width-20)*f:r.width*f;return[1345+S*(r.left+tw)-8,250+S*(r.top+r.height/2)-4]};
+  const A=pos('toggle',.6),B=pos('brightness',i),C=pos('schedule-toggle',.6),O=[1800,1000];
+  let c=O;const go=(a,b,s,e)=>{const k=io(seg(t,s,e));return[mix(a[0],b[0],k),mix(a[1],b[1],k)]};
+  if(t<T.C)c=go(O,A,T.B+.5,T.ON-.05);else if(t<T.D)c=go(A,B,T.C,T.C+.45);else if(t<T.D+.6)c=go(B,C,T.D,T.D+.4);else c=go(C,O,T.D+.8,T.D+1.5);
+  const click=Math.max(...[T.ON,T.D+.45].map(x=>1-Math.abs(cl((t-x)/.14,-1,1))));
+  $('cur').style.left=c[0]+'px';$('cur').style.top=c[1]+'px';$('cur').style.transform=`scale(${1-.2*click})`;$('cur').style.opacity=q*(1-seg(t,T.D+1.1,T.D+1.5));
+  show('facts',t>=T.E&&t<T.F);[0,1,2].forEach(n=>{const s=at('No',n)-.1,k=ease(seg(t,s,s+.35));$('f'+n).style.opacity=k;$('f'+n).style.transform=`translateX(${(1-k)*-50}px)`});
+  show('end',t>=T.F);const e=ease(seg(t,T.F,T.F+.5));$('ei').style.transform=`scale(${.8+.2*e}) rotate(${(1-e)*-40}deg)`;
+  const z=ease(seg(t,at('Chrome.')-.1,at('Chrome.')+.3));$('btn').style.opacity=z;$('btn').style.transform=`translateY(${(1-z)*30}px)`;
+};
+await new Promise(r=>{const f=$('pop'),go=()=>{d=f.contentDocument;d?.getElementById('toggle')?r():setTimeout(go,50)};go()});
+const st=d.createElement('style');st.textContent='*,*::before{transition:none!important}body{overflow:hidden}';d.head.append(st);
+await document.fonts.ready;window.isReady=true;
+</script></body></html>
